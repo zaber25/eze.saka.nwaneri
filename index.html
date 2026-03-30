@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZABER VAIII | Discover Your Amazing City</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f9fb;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-strong: rgba(255, 255, 255, 0.96);
+        --teal: #2bbbad;
+        --teal-soft: #dff8f7;
+        --text-title: #111827;
+        --text-body: #4b5563;
+        --shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+        --radius: 30px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--bg);
+        color: var(--text-body);
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(247,249,251,0.98));
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 28px 32px;
+        overflow: hidden;
+        background: radial-gradient(circle at top left, rgba(43, 187, 173, 0.14), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(43, 187, 173, 0.08), transparent 28%),
+          url('https://upload.wikimedia.org/wikipedia/commons/c/c7/Topkap%C4%B1_Palace_%283%29.JPG') center/cover no-repeat;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.92));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        pointer-events: none;
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .nav-links a,
+      .topbar .meta a {
+        color: #334155;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.25s ease;
+      }
+
+      .nav-links a:hover,
+      .topbar .meta a:hover {
+        color: var(--teal);
+      }
+
+      .topbar .meta {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .button-primary,
+      .button-secondary {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      }
+
+      .button-primary {
+        background: var(--teal);
+        color: #fff;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        box-shadow: 0 16px 40px rgba(43, 187, 173, 0.24);
+      }
+
+      .button-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 22px 44px rgba(43, 187, 173, 0.28);
+      }
+
+      .button-secondary {
+        background: transparent;
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: calc(100vh - 140px);
+        padding: 0 24px 64px;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(3.5rem, 5vw, 5.8rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        color: #0f172a;
+      }
+
+      .hero-highlight {
+        display: inline-block;
+        margin-top: 0.6rem;
+        font-size: clamp(2rem, 3vw, 3rem);
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      .hero-copy {
+        margin: 1.6rem auto 0;
+        max-width: 640px;
+        color: #475569;
+        font-size: 1.06rem;
+        line-height: 1.8;
+      }
+
+      .search-card {
+        position: relative;
+        width: 100%;
+        max-width: 720px;
+        margin-top: 2.5rem;
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .search-toggle {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .toggle-button {
+        width: 320px;
+        max-width: 100%;
+        border-radius: 999px;
+        padding: 1.1rem 1.8rem;
+        background: #fff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        color: #111827;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 22px 44px rgba(15, 23, 42, 0.1);
+      }
+
+      .search-panel {
+        margin-top: 1.5rem;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+
+      .search-panel.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .search-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: end;
+      }
+
+      .suggestions {
+        margin-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .suggestion-item {
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        color: #0f172a;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .suggestion-item:hover {
+        background: rgba(43, 187, 173, 0.12);
+      }
+
+      .search-field {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .search-field label {
+        font-size: 0.9rem;
+        color: #475569;
+      }
+
+      .search-field input {
+        width: 100%;
+        padding: 1rem 1.1rem;
+        border-radius: 24px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: #fff;
+        font-size: 1rem;
+        color: #0f172a;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .search-field input:focus {
+        border-color: rgba(43, 187, 173, 0.65);
+        box-shadow: 0 0 0 4px rgba(43, 187, 173, 0.12);
+      }
+
+      .search-submit {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        padding: 0;
+        background: var(--teal);
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 18px 40px rgba(43, 187, 173, 0.24);
+        display: grid;
+        place-items: center;
+      }
+
+      .search-submit:hover {
+        transform: translateY(-1px);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 24px;
+      }
+
+      .modal {
+        position: relative;
+        width: min(460px, 100%);
+        background: #fff;
+        border-radius: 28px;
+        padding: 32px 28px 28px;
+        box-shadow: 0 30px 80px rgba(15, 23, 42, 0.18);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .modal h2 {
+        margin: 0 0 8px;
+        font-size: 1.55rem;
+        color: #0f172a;
+      }
+
+      .modal p {
+        margin: 0 0 24px;
+        color: #475569;
+        line-height: 1.7;
+      }
+
+      .button-google {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        border-radius: 18px;
+        background: #fff;
+        color: #111827;
+        padding: 14px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .button-google:hover {
+        background: #f8fafc;
+      }
+
+      .modal-input {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        font-size: 1rem;
+        color: #0f172a;
+        outline: none;
+      }
+
+      .modal-primary {
+        width: 100%;
+        margin-top: 18px;
+        border-radius: 18px;
+      }
+
+      .divider {
+        margin: 20px 0 0;
+        display: flex;
+        align-items: center;
+        text-align: center;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(148, 163, 184, 0.35);
+      }
+
+      .divider::before {
+        margin-right: 10px;
+      }
+
+      .divider::after {
+        margin-left: 10px;
+      }
+
+      .divider span {
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+
+      .login-link {
+        background: transparent;
+        border: none;
+        color: #334155;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .login-link:hover {
+        color: var(--teal);
+      }
+
+      .modal-actions {
+        margin-top: 0;
+      }
+
+      .button-primary.full {
+        width: 100%;
+      }
+
+      .button-primary.full:hover {
+        transform: none;
+      }
+
+      .modal-button-row {
+        display: grid;
+        gap: 14px;
+      }
+
+      .modal-info {
+        margin-top: 8px;
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+
+      .modal span {
+        font-weight: 500;
+      }
+
+      .modal button {
+        font-family: inherit;
+      }
+
+      .modal input::placeholder {
+        color: #94a3b8;
+      }
+
+      .modal input:focus {
+        border-color: rgba(43, 187, 173, 0.65);
+        box-shadow: 0 0 0 4px rgba(43, 187, 173, 0.12);
+      }
+
+      .modal-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-social svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .search-results {
+        margin-top: 24px;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .search-results h2 {
+        margin: 0 0 16px;
+        font-size: 1.35rem;
+        color: #0f172a;
+      }
+
+      .result-card {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 20px;
+        background: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+      }
+
+      .result-card.clickable {
+        cursor: pointer;
+        border-color: rgba(43, 187, 173, 0.35);
+      }
+
+      .result-card.clickable:hover {
+        background: #ecfdf5;
+      }
+
+      .result-image {
+        margin-top: 24px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .result-image img {
+        width: 100%;
+        display: block;
+        border-radius: 24px;
+      }
+
+      .result-card h3 {
+        margin: 0 0 8px;
+        color: #111827;
+      }
+
+      .result-card p {
+        margin: 0;
+        color: #475569;
+      }
+
+      .footer-note {
+        position: relative;
+        z-index: 1;
+        margin-top: 32px;
+        font-size: 0.95rem;
+        color: #64748b;
+      }
+
+      @media (max-width: 900px) {
+        .topbar {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+
+        .topbar .meta {
+          justify-content: center;
+        }
+
+        .search-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding: 24px 20px;
+        }
+
+        .hero-content {
+          min-height: auto;
+          padding-bottom: 40px;
+        }
+
+        .hero-title {
+          font-size: 3.2rem;
+        }
+
+        .hero-highlight {
+          font-size: 2.2rem;
+        }
+
+        .nav-links,
+        .topbar .meta {
+          gap: 14px;
+        }
+
+        .button-primary {
+          width: 100%;
+        }
+
+        .search-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <header class="topbar">
+          <div class="brand">ZABER VAIII</div>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#help">Help</a>
+            <a href="#premium">Premium</a>
+          </nav>
+
+          <div class="meta">
+            <button class="login-link" type="button" id="loginButton">Log In / Sign Up</button>
+            <button class="button-primary" type="button">Add Listing</button>
+            <a href="tel:+019876543210">+01 9876543210</a>
+          </div>
+        </header>
+
+        <div class="hero-content">
+          <h1 class="hero-title">Discover History</h1>
+          <span class="hero-highlight">HISTORY IS AMAZING</span>
+
+          <div class="search-card">
+            <div class="search-panel" id="searchPanel">
+              <div class="search-grid">
+                <div class="search-field">
+                  <label for="whatInput">Search</label>
+                  <input id="whatInput" type="text" placeholder="Search" autocomplete="off" />
+                </div>
+                <button class="search-submit" type="button" id="searchSubmit">🔍</button>
+              </div>
+              <div class="suggestions" id="suggestions" hidden></div>
+            </div>
+          </div>
+
+          <div class="search-results" id="searchResults" hidden>
+            <h2>Search Results</h2>
+            <div class="result-card">
+              <h3>English Monarchy Family Tree</h3>
+              <p>Trace the lineage from William the Conqueror through the Norman, Plantagenet, Tudor, Stuart and modern Hanoverian branches.</p>
+            </div>
+            <div class="result-card">
+              <h3>French Monarchy Family Tree</h3>
+              <p>Explore the royal dynasties of France, from the Capetians to the Valois and Bourbons.</p>
+            </div>
+            <div class="result-card clickable" id="europeanResult">
+              <h3>European Family Tree</h3>
+              <p>Click to display the pasted screenshot file: <strong>Screenshot-03-30 183104.png</strong>.</p>
+            </div>
+          </div>
+          <div class="result-image hidden" id="europeanTreeImage">
+            <img src="Screenshot-03-30%20183104.png" alt="European Royal Family Tree" />
+          </div>
+
+          <p class="footer-note">
+            Explore • Timelines • History • Entertainment History • Financial History • Sports History • and many more
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="loginModal">
+      <div class="modal">
+        <button class="modal-close" id="closeLogin" type="button">×</button>
+        <h2>Sign in</h2>
+        <p>Use email or Google ID to continue.</p>
+        <button class="button-google" type="button">
+          <span>🔒</span>
+          Continue with Google
+        </button>
+        <div class="divider"><span>or</span></div>
+        <input class="modal-input" id="emailLogin" type="email" placeholder="Email address" />
+        <button class="button-primary modal-primary full" type="button">Continue with Email</button>
+        <p class="modal-info">We will never share your information.</p>
+      </div>
+    </div>
+
+    <script>
+      const loginButton = document.getElementById('loginButton');
+      const loginModal = document.getElementById('loginModal');
+      const closeLogin = document.getElementById('closeLogin');
+      const searchInput = document.getElementById('whatInput');
+      const searchButton = document.getElementById('searchSubmit');
+      const europeanResult = document.getElementById('europeanResult');
+      const europeanTreeImage = document.getElementById('europeanTreeImage');
+      const suggestions = document.getElementById('suggestions');
+      const searchResults = document.getElementById('searchResults');
+      const knownQueries = [
+        'English monarchy family tree',
+        'French monarchy family tree',
+        'European family tree',
+        'English royal lineage',
+        'French royal lineage',
+        'Tudor family tree',
+        'Bourbon family tree'
+      ];
+
+      const renderSuggestions = (items) => {
+        suggestions.innerHTML = items
+          .map(
+            (item) => `<button type="button" class="suggestion-item">${item}</button>`
+          )
+          .join('');
+        suggestions.hidden = items.length === 0;
+      };
+
+      const findClosest = (query) => {
+        const lower = query.trim().toLowerCase();
+        if (!lower) return [];
+        return knownQueries
+          .map((item) => ({
+            item,
+            score: item.toLowerCase().includes(lower) ? 0 : 1
+          }))
+          .filter(({ item }) => item.toLowerCase().includes(lower))
+          .map(({ item }) => item);
+      };
+
+      searchInput.addEventListener('input', () => {
+        const matches = findClosest(searchInput.value);
+        renderSuggestions(matches);
+      });
+
+      suggestions.addEventListener('click', (event) => {
+        const button = event.target.closest('.suggestion-item');
+        if (!button) return;
+        searchInput.value = button.textContent;
+        renderSuggestions([]);
+        searchResults.hidden = false;
+      });
+
+      europeanResult.addEventListener('click', () => {
+        europeanTreeImage.classList.remove('hidden');
+        europeanTreeImage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      loginButton.addEventListener('click', () => {
+        loginModal.classList.remove('hidden');
+      });
+
+      closeLogin.addEventListener('click', () => {
+        loginModal.classList.add('hidden');
+      });
+
+      loginModal.addEventListener('click', (event) => {
+        if (event.target === loginModal) {
+          loginModal.classList.add('hidden');
+        }
+      });
+
+      searchButton.addEventListener('click', () => {
+        searchResults.hidden = !searchResults.hidden;
+        if (!searchResults.hidden) {
+          searchResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    </script>
+  </body>
+</html>
